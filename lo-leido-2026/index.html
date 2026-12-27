@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lo leído en el 2026</title><meta property="og:type" content="website"><meta property="og:url" content="https://lo-leido-2026.onrender.com/"><meta property="og:title" content="Lo leído en el 2026"><meta property="og:description" content="El balance de libros de José Carlos Yrigoyen. Toca una carátula."><meta property="og:image" content="https://lo-leido-2026.onrender.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Lo leído en el 2026"><meta name="twitter:description" content="El balance de libros de José Carlos Yrigoyen. Toca una carátula."><meta name="twitter:image" content="https://lo-leido-2026.onrender.com/og.jpg">
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lo leído en el 2026</title><meta property="og:type" content="website"><meta property="og:url" content="https://lo-leido-2026.onrender.com/"><meta property="og:title" content="Lo leído en el 2026"><meta property="og:description" content="El balance de libros de José Carlos Yrigoyen. Toca una carátula."><meta property="og:image" content="https://lo-leido-2026.onrender.com/tarjeta.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Lo leído en el 2026"><meta name="twitter:description" content="El balance de libros de José Carlos Yrigoyen. Toca una carátula."><meta name="twitter:image" content="https://lo-leido-2026.onrender.com/tarjeta.jpg">
 <meta name="claude:search" content="Estantería interactiva con los libros peruanos destacados de 2026 según el recuento de José Carlos Yrigoyen. Se toca una carátula para ver su ficha.">
 <style>
 :root{--y:#ffd200}*{box-sizing:border-box;margin:0}body{background:#000;color:#fff;font:16px/1.5 system-ui,sans-serif;padding:24px 18px 40px;max-width:900px;margin:auto}
@@ -33,7 +33,7 @@ footer{margin-top:36px;color:#777;font-size:12px}
 <p class="k">Balance · Lo leído en el 2026</p><h1>El año en letras: una batalla tras otra</h1>
 <p class="by">Por <b>José Carlos Yrigoyen</b></p><p class="m">Crítico literario · El Dominical, domingo 27 de diciembre de 2026</p><p class="hint">👆 Toca un libro para sacarlo</p>
 <main id="main"></main><h2>Ausencias y presencias</h2><div id="ex"></div>
-<footer>Resúmenes propios a partir de la columna original. Creado y licenciado por MNRY · mantarraya.pe</footer>
+<footer>Resúmenes propios a partir de la columna original. Desarrollado por MNRY · mantarraya.pe</footer>
 <dialog id="d" aria-labelledby="dt"><div class="top"><button id="cl">← Volver al librero</button><span id="ct"></span></div>
 <div class="cu" id="cu"><img id="di" alt=""><div id="tx" aria-live="polite"><p class="k" id="dk"></p><h2 id="dt" style="border:0;text-transform:none;letter-spacing:0;color:#fff;margin:4px 0;padding:0"></h2><p class="m" id="da"></p><p id="dx" style="margin-top:12px"></p></div>
 <div class="n"><button id="pv">← Anterior</button><button id="nx">Siguiente →</button></div><p class="m" style="text-align:center;margin-top:10px">También puedes deslizar con el dedo</p></div></dialog>
@@ -68,7 +68,7 @@ addEventListener('keydown',e=>{if(!$('d').open)return;if(e.key==='ArrowLeft')pas
 if(!quieto)setInterval(()=>{if($('d').open||document.hidden)return;const v=B.filter(b=>{const r=b.k.getBoundingClientRect();return r.top>0&&r.bottom<innerHeight&&!b.k.classList.contains('visto')});if(v.length){const k=v[Math.random()*v.length|0].k;k.style.animation='';k.style.animation='none';k.classList.add('peek')}},2600);
 
 /* sonido */
-const mus=new Audio('musica.mp3');mus.loop=true;mus.volume=.35;let ac,on=true;
+const mus=new Audio('largo.mp3');mus.loop=true;mus.volume=.7;let ac,on=true;
 function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
 function slide(){if(!on)return;try{const c=ctx(),t=c.currentTime;
 [[0,.05,2600,.5],[.07,.12,700,.35],[.19,.07,1800,.6]].forEach(([d,len,f,v])=>{const n=Math.floor(c.sampleRate*len),bu=c.createBuffer(1,n,c.sampleRate),x=bu.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=bu;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=1.2;g.gain.value=v;s.connect(fl).connect(g).connect(c.destination);s.start(t+d)})}catch(e){}}
