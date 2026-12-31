@@ -37,7 +37,7 @@ h3{{margin:6px 0;font-size:21px;line-height:1.28;font-weight:600}}
 .sec{{font-size:13px;font-weight:700;color:{O}}}.meta{{font-size:13px;color:{MU};margin-top:6px}}.meta a{{text-decoration:underline}}
 .row{{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}}.main{{flex:3 1 640px;min-width:0}}.side{{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:18px}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}}
-.ph{{display:block;width:100%;object-fit:cover;object-position:center 60%;background:#111}}.hero{{height:470px}}.card{{height:220px}}.vh{{height:300px}}
+.ph{{display:block;width:100%;object-fit:cover;object-position:center 60%;background:#111}}.hero{{height:440px}}.art{{height:auto;max-height:560px}}.tall{{object-fit:contain;background:#f4f4f5}}.th{{width:130px;height:98px;flex:none}}.mini{{display:flex;gap:14px;border-top:1px solid #d8d8dc;padding-top:16px}}.mini:first-child{{border-top:0;padding-top:0}}.mini h3{{font-size:17px;margin:4px 0}}.mini .meta{{margin-top:0}}h3.big{{font-size:30px}}.more{{font-size:14px;font-weight:700;color:{O}}}.card{{height:220px}}.vh{{height:300px}}
 .p{{margin:8px 0;font-size:15px;line-height:1.5;color:{MU}}}.brief{{border-top:1px solid #d8d8dc;padding-top:14px}}
 .body{{max-width:720px;font-size:19px;line-height:1.65;font-weight:300}}.body h2{{font-weight:600}}
 .box{{background:#f4f4f5;padding:24px}}.ad{{background:{K};color:#fff;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}}
@@ -143,45 +143,78 @@ AG=[('28 de enero 2027','Conferencia CCL y ESAN: negocios y desafíos económico
  ('11 al 13 de marzo 2027','Expo Proveedores, en el Centro de Exposiciones Jockey','registro oficial de Expo Proveedores','https://registro.expoproveedores.pe/'),
  ('12 al 14 de abril 2027','FIT Perú y el Mundo, en Miraflores','sitio oficial de FIT','https://fitperuyelmundo.com/')]
 AGB=[brief(*a) for a in AG]
+
+# clave: (fecha, marca, título, sumilla, [párrafos], fuente, enlace, corto del lnkd)
+def LI_(i,l=''): return 'https://lnkd.in/p/'+l if l else 'https://www.linkedin.com/feed/update/urn:li:ugcPost:'+i
+def it(f,m,t,d,b,src,u,vid=False): return dict(fecha=f,marca=m,t=t,d=d,body=[d]+b,src=(src,u),vid=vid)
+I={
+'antamina':it('31 dic.','Antamina','Docentes de San Marcos, Áncash, culminan sus estudios con el proyecto Yachakuy','162 docentes terminaron un diplomado y 77 obtuvieron una segunda especialidad.',['El diplomado, de la Universidad Continental, tuvo 384 horas académicas y abordó tecnologías de la información, inteligencia artificial y habilidades socioemocionales. La segunda especialidad en entornos virtuales, de la Universidad César Vallejo, tuvo 800 horas.','La Municipalidad Distrital de San Marcos y Antamina impulsan el proyecto mediante Obras por Impuestos, con Gilat Networks como ejecutor. Abarca 35 instituciones educativas.'],'Antamina en LinkedIn',LI_('7544411911870840832')),
+'inchcape':it('30 dic.','Inchcape','Inchcape celebra el fin de año con sus equipos en la región','Los equipos de Inchcape Américas se reunieron en celebraciones en los distintos países.',['La compañía señaló que los encuentros sirvieron para compartir, celebrar lo logrado en 2026 y agradecer a sus colaboradores.'],'Inchcape Américas en LinkedIn',LI_('7544024559352487938')),
+'paccierre':it('30 dic.','Pacífico Seguros','Pacífico cierra 2026 reconociendo a sus colaboradores','La aseguradora despidió el año destacando el talento y compromiso de su equipo.',[],'Pacífico Seguros en LinkedIn',LI_('','ekpTENMh'),True),
+'backus':it('18 dic.','Backus','Brindis a bordo del B.A.P. Unión con líderes corporativos','Backus y Cusqueña celebraron el regreso del buque a Lima con una experiencia cervecera.',['El encuentro reunió a líderes corporativos y de opinión a bordo del B.A.P. Unión.'],'Backus en LinkedIn',LI_('7539772914817208320'),True),
+'ibkawards':it('17 dic.','Interbank','Learning Awards: Interbank reconoce a quienes se capacitaron','El banco distinguió a los colaboradores que completaron sus programas de aprendizaje.',[],'Interbank en LinkedIn',LI_('','eXpzR9fX'),True),
+'hoc':it('15 dic.','Hochschild','Hochschild celebra a sus mineros en la Unidad Inmaculada','Una jornada para reconocer el esfuerzo de quienes hacen posible la operación.',['La empresa reunió a sus equipos en la Unidad Inmaculada para celebrar y agradecer el trabajo de sus mineros.'],'Hochschild en LinkedIn',LI_('7538610672654483456'),True),
+'design':it('11 dic.','Rimac','Design Nights cierra el año conversando sobre IA','La última edición de 2026 trató cómo la inteligencia artificial cambia el trabajo y el diseño.',['Milagros Justo, Alvaro Agurto Vargas y Felipe Alva Jann, del equipo de experiencia de Rimac, contaron cómo han incorporado la IA en el día a día.','En el segundo bloque participaron Tatiana Leon (kamai lab), Eduardo Marisca (Mutaciones) y Natalia Ferraro (La Victoria Lab).'],'Rimac en LinkedIn',LI_('','eKj_6fkE')),
+'pdk':it('6 dic.','PDK Constructora','PDK reúne a más de 800 colaboradores en su encuentro anual','El Encuentro 2026 Somos Fuerza PDK juntó a los equipos operativos el 5 de diciembre.',['La jornada tuvo dinámicas y competencias de integración, y celebró a los más de 100 Embajadores Fuerza PDK.','En el escenario se reconoció el desempeño en cuatro categorías, entre ellas seguridad y liderazgo.'],'PDK Constructora en LinkedIn',LI_('','e3avcfUc'),True),
+'influencer':it('3 nov.','Mercado Negro · producción de Maximo Publicidad','Top Influencer Program reúne a más de 500 personas','Una jornada sobre el presente y futuro del influencer marketing, con after office al cierre.',['El Top Influencer Program convocó a profesionales del marketing, creadores de contenido y especialistas para conocer tendencias y casos.','La producción estuvo a cargo de Maximo Publicidad, que coordinó el ingreso de más de 500 asistentes y el montaje de los auspiciadores.'],'Maximo Publicidad en Instagram','https://www.instagram.com/reel/DfS02Czivyg/',True),
+'lealtad':it('4 dic.','Rimac','Lealtad Rimac 2026 reconoce a sus empresas clientes','La segunda edición del evento destacó a las empresas que se han mantenido con la aseguradora.',[],'Rimac en LinkedIn',LI_('','e78wnpB2'),True),
+'hocferia':it('27 nov.','Hochschild','Feria de Talento en HOC FEST 2026','Colaboradores de distintas sedes conocieron oportunidades de crecimiento y nuevas competencias.',['La feria, parte de HOC FEST 2026, también destacó los reconocimientos llamados Hechos de Oro.'],'Hochschild en LinkedIn',LI_('7532127077190311937')),
+'kfc':it('19 nov.','KFC · producción de Synchronie','KFC vive su Champs Team Challenge 2026','Video del encuentro, producido por la agencia Synchronie.',[],'Synchronie en LinkedIn','https://lnkd.in/p/eq4-6tVZ',True),
+'starbucks':it('19 nov.','Starbucks · producción de Synchronie','Camilo y Starbucks','Video de la experiencia, producida por la agencia Synchronie.',[],'Synchronie en LinkedIn','https://lnkd.in/p/eB4qAVe9',True),
+'pacaniquem':it('30 dic.','Pacífico Seguros','Voluntariado navideño de Pacífico con los niños de Aniquem','Voluntarios de la aseguradora compartieron juegos, bailes y regalos.',['La visita fue a Aniquem, Asociación de Ayuda al Niño Quemado, que trabaja en la rehabilitación de niños y adolescentes con quemaduras.'],'Pacífico Seguros en LinkedIn',LI_('','eXGwS7i8')),
+'pacsur':it('29 dic.','Pacífico Seguros','Pacífico abre paradas de verano camino al sur','Sus Toriestaciones en Santa María y Bujama atienden de viernes a domingo.',['Las paradas ofrecen un espacio para refrescarse y cuentan con Pacífico Asiste las 24 horas.'],'Pacífico Seguros en LinkedIn',LI_('','edNPjVT2'),True),
+'rimacverano':it('28 dic.','Rimac','Rimac equipa y asegura a 600 salvavidas de Lima','Parte de su plan para el verano frente al Fenómeno El Niño.',['Los salvavidas reciben seguro de vida, uniformes y equipamiento.','La aseguradora también anunció más asistencias en carretera y de salud, con ambulancias en ruta y atención médica virtual las 24 horas.'],'Rimac en LinkedIn',LI_('','ewUwUp3p'),True),
+'ibknavidad':it('18 dic.','Interbank','Interbank celebra la Navidad con más de 1,500 niños','El banco reunió a los hijos y familias de sus colaboradores.',[],'Interbank en LinkedIn',LI_('','e9Uxq9ZU')),
+'hangcha':it('7 dic.','Inchcape','Dercomaq Perú, de Inchcape, gana un premio mundial de Hangcha','Recibió el Best Contribution Award, entre las cinco empresas que más aportaron a la marca.',['El premio se entregó en la Convención Mundial de Distribuidores de Hangcha, en China, con cerca de 500 distribuidores de más de 100 países.'],'Inchcape en LinkedIn',LI_('7535797308018352128')),
+}
+for k,x in I.items():
+    im=Image.open(f'{ROOT}/img/p/{k}.jpg').convert('RGB'); im.save(f'{OUT}/img/{k}.jpg',quality=82,optimize=True); DIM[k]=im.size
+    w,h=im.size; r=1200/630
+    if w/h>r: nw=int(h*r); c=im.crop(((w-nw)//2,0,(w+nw)//2,h))
+    else: nh=int(w/r); t=int((h-nh)*.4); c=im.crop((0,t,w,t+nh))
+    c.resize((1200,630),Image.LANCZOS).save(f'{OUT}/og/{k}.jpg',quality=85)
+    red=x['src'][0].split(' en ')
+    x.update(f=k+'.html',img=k,year='2026',cred=('Imagen del video publicado por ' if x['vid'] else 'Foto: ')+red[0]+(', en ' if x['vid'] else ', publicación en ')+red[-1])
+EVENTOS=['antamina','inchcape','paccierre','backus','ibkawards','hoc','design','pdk','lealtad','hocferia','kfc','influencer','starbucks']
+PORTADA=['inchcape','antamina','backus','paccierre','pdk','hoc','kfc','influencer']
+for k in EVENTOS: I[k]['sec']='Eventos'
+for k in ['pacaniquem','pacsur','rimacverano','ibknavidad']: I[k]['sec']='Campañas'
+I['hangcha']['sec']='Premios'
+M={x['img']:x for x in N}
 for x in N:
-    para=''.join(f'<p>{e(p)}</p>' for p in x['body'])
-    more=''.join(card(y) for y in N if y is not x)
-    body=f'<div style="padding:26px 0 20px"><div class="sec">{x["sec"]}</div><h1>{e(x["t"])}</h1><p class="dek">{e(x["d"])}</p><div class="meta">Redacción Trendtanks · <time datetime="{TODAY}">31 de diciembre de 2026</time></div></div><div class="row"><article class="main">{img(x["img"],x["t"],"hero",True)}<div class="meta"><a href="{x["src"][1]}">{x["cred"]}</a></div><div class="body">{para}</div><div class="meta">Fuente: <a href="{x["src"][1]}">{x["src"][0]}</a></div>'+(f'<h2>Videos</h2>{vids(x["vids"])}' if x['vids'] else '')+f'</article>{side()}</div><h2>Más noticias</h2>{grid(more)}'
-    page(x['f'],x['t'],x['d'],body,x['sec'],x['img'],[{"@type":"NewsArticle","headline":x['t'],"description":x['d'],"image":[f"{SITE}/og/{x['img']}.jpg"],"datePublished":TODAY+"T12:00:00-05:00","dateModified":TODAY+"T12:00:00-05:00","author":{"@id":SITE+"/#org"},"publisher":{"@id":SITE+"/#org"},"mainEntityOfPage":url(x['f']),"articleSection":x['sec'],"inLanguage":"es-PE","isBasedOn":x['src'][1]}],'article')
-P={
- 'antamina':('31 dic.','Antamina','Docentes de San Marcos, Áncash, culminan sus estudios del proyecto Yachakuy','7544411911870840832',''),
- 'inchcape':('30 dic.','Inchcape','Inchcape celebra el fin de año con sus equipos en la región','7544024559352487938',''),
- 'paccierre':('30 dic.','Pacífico Seguros','Pacífico cierra 2026 reconociendo a sus colaboradores','7544175302042677248','ekpTENMh'),
- 'backus':('18 dic.','Backus','Brindis a bordo del B.A.P. Unión con líderes corporativos','7539772914817208320',''),
- 'ibkawards':('17 dic.','Interbank','Learning Awards: Interbank reconoce a quienes se capacitaron','7539425173129764864','eXpzR9fX'),
- 'hoc':('15 dic.','Hochschild','Hochschild celebra a sus mineros en la Unidad Inmaculada','7538610672654483456',''),
- 'design':('11 dic.','Rimac','Design Nights cierra el año conversando sobre IA','7537200799051898880','eKj_6fkE'),
- 'pdk':('6 dic.','PDK Constructora','PDK reúne a más de 800 colaboradores en su encuentro anual','7535408295222849537','e3avcfUc'),
- 'lealtad':('4 dic.','Rimac','Lealtad Rimac 2026 reconoce a sus empresas clientes','7534626515053924354','e78wnpB2'),
- 'hocferia':('27 nov.','Hochschild','Feria de Talento en HOC FEST 2026','7532127077190311937',''),
- 'kfc':('19 nov.','KFC · producción de Synchronie','Champs Team Challenge 2026','7529287741080137728',''),
- 'starbucks':('19 nov.','Starbucks · producción de Synchronie','Camilo y Starbucks','7529267081398288384',''),
- 'pacsur':('29 dic.','Pacífico Seguros','Pacífico abre paradas de verano camino al sur','7543809334850338816','edNPjVT2'),
- 'rimacverano':('28 dic.','Rimac','Rimac equipa y asegura a 600 salvavidas de Lima','7543297532550979584','ewUwUp3p'),
- 'ibknavidad':('18 dic.','Interbank','Interbank celebra la Navidad con más de 1,500 niños','7539792603119149056','e9Uxq9ZU'),
- 'pacaniquem':('30 dic.','Pacífico Seguros','Voluntariado navideño de Pacífico con los niños de Aniquem','7544149135248191488','eXGwS7i8'),
- 'hangcha':('7 dic.','Inchcape','Dercomaq Perú, de Inchcape, gana el Best Contribution Award de Hangcha','7535797308018352128','')}
-EVENTOS=['antamina','inchcape','paccierre','backus','ibkawards','hoc','design','pdk','lealtad','hocferia','kfc','starbucks']
-PORTADA=['antamina','inchcape','paccierre','backus','ibkawards','hoc','design','pdk','kfc']
-CAMP=['pacaniquem','pacsur','rimacverano','ibknavidad']
-def post(k):
-    f,emp,t,i,l=P[k]; u='https://lnkd.in/p/'+l if l else 'https://www.linkedin.com/feed/update/urn:li:ugcPost:'+i
-    return f'<article><div class="sec">{emp}</div><h3>{e(t)}</h3><div class="meta">{f} 2026 · <a href="{u}" target="_blank" rel="noopener">Ver publicación en LinkedIn</a></div><iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:{i}?collapsed=1" title="Publicación de {e(emp)}: {e(t)}" loading="lazy" style="width:100%;height:560px;border:1px solid #d8d8dc;margin-top:10px" allowfullscreen></iframe></article>'
-def posts(ks): return '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))">'+''.join(post(k) for k in ks)+'</div>'
+    x['marca']={'loreal':"L'Oréal",'havaianas':'Havaianas','siderperu':'SIDERPERU','bbva':'BBVA'}[x['img']]
+    x['fecha']=''; x['sec']='Premios' if x['sec']=='Premios' else 'Campañas'; x['vid']=False
+CAMP=[M['loreal'],I['pacaniquem'],I['pacsur'],I['rimacverano'],I['ibknavidad'],M['havaianas'],M['bbva']]
+PREMIOS=[I['hangcha'],M['siderperu']]
+def meta(x): return e(x['marca'])+(f' · {x["fecha"]} 2026' if x['fecha'] else '')
+def card(x): return f'<article class="c"><a href="{x["f"]}">{img(x["img"],x["t"],"card")}<div class="meta">{meta(x)}</div><h3>{e(x["t"])}</h3></a><p class="p">{e(x["d"])}</p><a class="more" href="{x["f"]}">Ver más</a></article>'
+def mini(x): return f'<article class="mini"><a href="{x["f"]}">{img(x["img"],x["t"],"th")}</a><div><div class="meta">{meta(x)}</div><h3><a href="{x["f"]}">{e(x["t"])}</a></h3></div></article>'
+def lead(x): return f'<article class="c"><a href="{x["f"]}">{img(x["img"],x["t"],"hero",True)}<div class="meta">{meta(x)}</div><h3 class="big">{e(x["t"])}</h3></a><p class="p">{e(x["d"])}</p><a class="more" href="{x["f"]}">Ver más</a></article>'
+def grid(x): return '<div class="grid">'+''.join(x)+'</div>'
+def block(xs,extra=''): return f'<div class="row"><div class="main">{lead(xs[0])}</div><div class="side">{"".join(mini(x) for x in xs[1:4])}{extra}</div></div>'+(f'<div style="height:34px"></div>{grid([card(x) for x in xs[4:]])}' if xs[4:] else '')
 def head(h1,dek): return f'<div style="padding:26px 0 8px"><h1>{h1}</h1><p class="dek">{dek}</p></div>'
-lead=N[0]
-home=head('Eventos de las empresas','Encuentros, celebraciones y ceremonias, de lo más nuevo a lo más antiguo.')+posts(PORTADA)+'<p><a class="cta" href="eventos.html">Ver más eventos</a></p>'
-home+=f'<h2>Campañas y lanzamientos</h2><div class="row"><div class="main"><a href="{lead["f"]}">{img("loreal",lead["t"],"hero")}</a><div class="meta">{lead["cred"]} · Fuente: <a href="{lead["src"][1]}">{lead["src"][0]}</a></div><h3><a href="{lead["f"]}">{e(lead["t"])}</a></h3><p class="p">{e(lead["d"])}</p></div>{side()}</div><div style="height:28px"></div>{posts(["pacsur","rimacverano","ibknavidad"])}<div style="height:28px"></div>{grid([card(x) for x in N if x["sec"] in ("Lanzamientos",) or x["img"]=="havaianas"])}'
-home+=f'<h2>Premios y reconocimientos</h2>{posts(["hangcha"])}<div style="height:28px"></div>{grid(PREM)}<h2>Sociales</h2>{grid(SOC)}<h2>Agenda</h2>{grid(AGB)}{BAND}'
+
+ALL=list(I.values())+N
+for x in ALL:
+    para=''.join(f'<p>{e(p)}</p>' for p in x['body'])
+    more=[y for y in ALL if y is not x and y['sec']==x['sec']][:3]
+    if x['img'] in I:
+        w,h=DIM[x['img']]
+        pic=img(x['img'],x['t'],'art' if h<=w else 'art tall',True)
+        origen=f'<p><a class="cta" href="{x["src"][1]}" target="_blank" rel="noopener">Ver publicación original'+(' y video' if x['vid'] else '')+f'</a></p><div class="meta">Fuente: {e(x["src"][0])}</div>'
+        cred=x['cred']
+    else:
+        pic=img(x['img'],x['t'],'hero',True); origen=f'<div class="meta">Fuente: <a href="{x["src"][1]}">{x["src"][0]}</a></div>'; cred=x['cred']
+    body=f'<div style="padding:26px 0 20px"><div class="sec">{meta(x)}</div><h1>{e(x["t"])}</h1><p class="dek">{e(x["d"])}</p></div><div class="row"><article class="main">{pic}<div class="meta">{e(cred)}</div><div class="body">{"".join(f"<p>{e(p)}</p>" for p in (x["body"][1:] if x["img"] in I else x["body"]))}</div>{origen}'+(f'<h2>Videos</h2>{vids(x["vids"])}' if x.get('vids') else '')+f'</article>{side()}</div>'+(f'<h2>Más de {x["sec"].lower()}</h2>{grid([card(y) for y in more])}' if more else '')
+    page(x['f'],x['t'],x['d'],body,x['sec'],x['img'],[{"@type":"NewsArticle","headline":x['t'],"description":x['d'],"image":[f"{SITE}/og/{x['img']}.jpg"],"datePublished":TODAY+"T12:00:00-05:00","dateModified":TODAY+"T12:00:00-05:00","author":{"@id":SITE+"/#org"},"publisher":{"@id":SITE+"/#org"},"mainEntityOfPage":url(x['f']),"articleSection":x['sec'],"inLanguage":"es-PE","isBasedOn":x['src'][1]}],'article')
+
+home='<h2 style="margin-top:28px">Eventos</h2>'+block([I[k] for k in PORTADA])+'<p><a class="cta" href="eventos.html">Ver todos los eventos</a></p>'
+home+='<h2>Campañas y marketing</h2>'+block(CAMP,side().replace('<aside class="side">','').replace('</aside>',''))
+home+='<h2>Premios y reconocimientos</h2>'+grid([card(x) for x in PREMIOS])+f'<div style="height:28px"></div>{grid(PREM)}<h2>Agenda</h2>{grid(AGB)}{BAND}'
 page('index.html','Trendtanks: eventos, campañas y marketing de empresas en Perú','Eventos, campañas de marketing, activaciones, lanzamientos y premios de las empresas en Perú y la región.',home,'Inicio','default')
-page('eventos.html','Eventos y activaciones de empresas en Perú','Eventos empresariales, activaciones de marca y sus videos en Lima y el Perú.',head('Eventos y activaciones en Perú','Lo que las marcas organizan en Lima y el resto del país.')+posts(EVENTOS)+'<h2>Más notas</h2>'+grid([card(x) for x in N if x.get('ev')])+f'<h2>Sociales</h2>{grid(SOC)}{BAND}','Eventos','default')
-page('campanas.html','Campañas de marketing y de verano 2027 en Perú','Campañas de marketing, activaciones de verano 2027 y lanzamientos de marcas en el Perú.',head('Campañas de marketing y lanzamientos','Campañas de verano 2027, activaciones y lanzamientos de las marcas en el Perú.')+grid([card(x) for x in N if x['sec'] in('Campañas','Lanzamientos')])+'<h2>Campañas en LinkedIn</h2>'+posts(CAMP)+f'<h2>Videos</h2>{vids(["tk1","tk2","tk3"])}'+BAND,'Campañas','havaianas')
-page('premios.html','Premios y reconocimientos a empresas en Perú','Premios, rankings y certificaciones de empresas peruanas.',head('Premios y reconocimientos','Las empresas que fueron distinguidas.')+grid([card(x) for x in N if x['sec']=='Premios'])+'<h2>En LinkedIn</h2>'+posts(['hangcha'])+'<h2>Más reconocimientos</h2>'+grid(PREM)+BAND,'Premios','siderperu')
+page('eventos.html','Eventos y activaciones de empresas en Perú','Eventos empresariales y activaciones de marca en Lima y el Perú.',head('Eventos','Encuentros, celebraciones y ceremonias, de lo más nuevo a lo más antiguo.')+grid([card(I[k]) for k in EVENTOS])+f'<h2>Sociales</h2>{grid(SOC)}{BAND}','Eventos','default')
+page('campanas.html','Campañas de marketing y de verano 2027 en Perú','Campañas de marketing, activaciones de verano 2027 y lanzamientos de marcas en el Perú.',head('Campañas y marketing','Campañas, activaciones y lanzamientos de las marcas en el Perú.')+grid([card(x) for x in CAMP])+f'<h2>Videos</h2>{vids(["tk1","tk2","tk3"])}'+BAND,'Campañas','havaianas')
+page('premios.html','Premios y reconocimientos a empresas en Perú','Premios, rankings y certificaciones de empresas peruanas.',head('Premios y reconocimientos','Las empresas que fueron distinguidas.')+grid([card(x) for x in PREMIOS])+'<h2>Más reconocimientos</h2>'+grid(PREM)+BAND,'Premios','siderperu')
 page('retail.html','Aperturas y noticias de retail en Perú','Nuevas tiendas y aperturas de supermercados y cadenas en el Perú.',head('Retail y aperturas','Tiendas que abren y cadenas que crecen.')+grid(RET)+BAND,'Retail')
 evs=[("2027-01-28",None,AG[0][1],"Av. Giuseppe Garibaldi 396, Jesús María"),("2027-02-18","2027-02-19","Expo ISP Perú","Centro de Convenciones ESAN"),("2027-03-11","2027-03-13","Expo Proveedores","Centro de Exposiciones Jockey"),("2027-04-12","2027-04-14","FIT Perú y el Mundo","Miraflores")]
 ld=[dict({"@type":"Event","name":n,"startDate":s,"location":{"@type":"Place","name":p,"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"}}},**({"endDate":f_} if f_ else {})) for s,f_,n,p in evs if p]
@@ -201,4 +234,4 @@ page('envia-tu-evento.html','Publica tu evento en Trendtanks','Envía la nota de
 pub=[p for p in PAGES if p!='404.html']
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url(p)}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in pub)+'</urlset>\n')
 open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-open(OUT+'/feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Trendtanks</title><link>'+SITE+'/</link><description>Eventos, campañas y marketing de empresas en Perú</description><language>es-PE</language>'+''.join(f'<item><title>{e(x["t"])}</title><link>{url(x["f"])}</link><guid>{url(x["f"])}</guid><description>{e(x["d"])}</description><pubDate>Thu, 31 Dec 2026 12:00:00 -0500</pubDate></item>' for x in N)+'</channel></rss>\n')
+open(OUT+'/feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Trendtanks</title><link>'+SITE+'/</link><description>Eventos, campañas y marketing de empresas en Perú</description><language>es-PE</language>'+''.join(f'<item><title>{e(x["t"])}</title><link>{url(x["f"])}</link><guid>{url(x["f"])}</guid><description>{e(x["d"])}</description><pubDate>Thu, 31 Dec 2026 12:00:00 -0500</pubDate></item>' for x in ALL)+'</channel></rss>\n')
