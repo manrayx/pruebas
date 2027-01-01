@@ -1,6 +1,6 @@
 import json,re,os,shutil,html,asyncio
 from PIL import Image
-ROOT='/home/claude/tt'; OUT=ROOT+'/web'; SITE='https://trendtanks.com'; TODAY='2026-12-31'
+ROOT='/home/claude/tt'; OUT=ROOT+'/web'; SITE='https://trendtanks.com'; TODAY=__import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('America/Lima')).date().isoformat()
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT+'/img'); os.makedirs(OUT+'/og')
 O,K,MU='#ff4b24','#171717','#5b5b60'
 LI='https://www.linkedin.com/company/93654765/'
@@ -48,6 +48,22 @@ footer{{background:{K};color:#fff;margin-top:48px}}footer .w{{display:flex;flex-
 open(OUT+'/estilo.css','w').write(CSS)
 NAV=[('Inicio','index.html'),('Eventos','eventos.html'),('Campañas','campanas.html'),('Premios','premios.html'),('Retail','retail.html'),('Agenda','agenda.html'),('Envía tu evento','envia-tu-evento.html'),('Cobertura y publicidad','cobertura.html')]
 ORG={"@type":"Organization","@id":SITE+"/#org","name":"Trendtanks","url":SITE+"/","logo":SITE+"/logo.svg","sameAs":[LI]}
+# Google Analytics (propiedad Trendtanks, cuenta MNRY): visitas y clics en publicidad
+GA="""<div id="aviso" hidden style="position:fixed;left:12px;bottom:84px;z-index:9;max-width:330px;background:#171717;color:#fff;padding:16px;font-size:15px;line-height:1.4">Usamos cookies de Google Analytics para contar las visitas.<div style="display:flex;gap:10px;margin-top:10px"><button id="av-ok" style="font:inherit;font-weight:600;border:0;background:#ff4b24;color:#fff;padding:8px 14px;cursor:pointer">Entendido</button><button id="av-no" style="font:inherit;border:1px solid #fff;background:none;color:#fff;padding:8px 14px;cursor:pointer">No medirme</button></div></div>
+<script>
+(function(){
+var ID='G-WTQS2QXP4V',K='tt-medicion',v=null;try{v=localStorage.getItem(K)}catch(e){}
+var a=document.getElementById('aviso');if(!v)a.hidden=false;
+function guardar(x){try{localStorage.setItem(K,x)}catch(e){}a.hidden=true;window['ga-disable-'+ID]=(x==='no')}
+document.getElementById('av-ok').onclick=function(){guardar('si')};document.getElementById('av-no').onclick=function(){guardar('no')};
+if(v==='no'||!/(^|\\.)trendtanks\\.com$/.test(location.hostname))return;
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID);
+document.addEventListener('click',function(ev){var l=ev.target.closest('a');if(!l)return;
+var n=l.classList.contains('ad')?'clic_publicidad':(l.href.indexOf('wa.me')>-1?'clic_whatsapp':null);
+if(n)gtag('event',n,{pagina:location.pathname})});
+})();
+</script>"""
 PAGES=[]
 def url(f): return SITE+'/'+('' if f=='index.html' else f)
 def page(f,title,desc,body,on=None,og='default',ld=(),typ='website'):
@@ -83,6 +99,7 @@ def page(f,title,desc,body,on=None,og='default',ld=(),typ='website'):
 <main class="w">{body}</main>
 <footer><div class="w"><a href="index.html" style="width:240px"><img src="logo-blanco.svg" alt="Trendtanks"></a><div style="display:flex;flex-wrap:wrap;gap:12px 28px"><a href="{WA}">WhatsApp +51 959 261 300</a><a href="{LI}">LinkedIn</a><a href="cobertura.html" style="color:{O}">Publicita con nosotros</a></div></div></footer>
 <a class="wa" href="{WA}" aria-label="Escríbenos por WhatsApp">WhatsApp</a>
+{GA}
 </body>
 </html>
 '''
@@ -149,7 +166,7 @@ def LI_(i,l=''): return 'https://lnkd.in/p/'+l if l else 'https://www.linkedin.c
 def it(f,m,t,d,b,src,u,vid=False): return dict(fecha=f,marca=m,t=t,d=d,body=[d]+b,src=(src,u),vid=vid)
 I={
 'antamina':it('31 dic.','Antamina','Docentes de San Marcos, Áncash, culminan sus estudios con el proyecto Yachakuy','162 docentes terminaron un diplomado y 77 obtuvieron una segunda especialidad.',['El diplomado, de la Universidad Continental, tuvo 384 horas académicas y abordó tecnologías de la información, inteligencia artificial y habilidades socioemocionales. La segunda especialidad en entornos virtuales, de la Universidad César Vallejo, tuvo 800 horas.','La Municipalidad Distrital de San Marcos y Antamina impulsan el proyecto mediante Obras por Impuestos, con Gilat Networks como ejecutor. Abarca 35 instituciones educativas.'],'Antamina en LinkedIn',LI_('7544411911870840832')),
-'inchcape':it('30 dic.','Inchcape','Inchcape celebra el fin de año con sus equipos en la región','Los equipos de Inchcape Américas se reunieron en celebraciones en los distintos países.',['La compañía señaló que los encuentros sirvieron para compartir, celebrar lo logrado en 2026 y agradecer a sus colaboradores.'],'Inchcape Américas en LinkedIn',LI_('7544024559352487938')),
+'inchcape':it('30 dic.','Inchcape','Inchcape celebra el fin de año con sus equipos en la región','Los equipos de Inchcape Américas se reunieron en celebraciones en los distintos países.',['No fue una sola reunión: hubo múltiples celebraciones en distintos países, pensadas para compartir, celebrar lo conseguido y dar las gracias a quienes lo hicieron posible.','La empresa planteó el cierre de 2026 como una pausa para reconocer el aporte de cada colaborador y el trabajo en equipo que le permite seguir avanzando.','En las imágenes publicadas se ven equipos reunidos para la ocasión; en la principal aparece el rótulo “One Inchcape Stars” y varios colaboradores posan con sus diplomas de reconocimiento.','El mensaje termina con un agradecimiento a los “Inchcapers”, como llaman a su gente, por su compromiso, y con el deseo de un 2027 con nuevas oportunidades para crecer y muchos motivos para celebrar. Lo acompaña la etiqueta #TransformandoElMañanaJuntos.'],'Inchcape Américas en LinkedIn',LI_('7544024559352487938')),
 'paccierre':it('30 dic.','Pacífico Seguros','Pacífico cierra 2026 reconociendo a sus colaboradores','La aseguradora despidió el año destacando el talento y compromiso de su equipo.',[],'Pacífico Seguros en LinkedIn',LI_('','ekpTENMh'),True),
 'backus':it('18 dic.','Backus','Brindis a bordo del B.A.P. Unión con líderes corporativos','Backus y Cusqueña celebraron el regreso del buque a Lima con una experiencia cervecera.',['El encuentro reunió a líderes corporativos y de opinión a bordo del B.A.P. Unión.'],'Backus en LinkedIn',LI_('7539772914817208320'),True),
 'ibkawards':it('17 dic.','Interbank','Learning Awards: Interbank reconoce a quienes se capacitaron','El banco distinguió a los colaboradores que completaron sus programas de aprendizaje.',[],'Interbank en LinkedIn',LI_('','eXpzR9fX'),True),
@@ -193,23 +210,57 @@ for k,x in I.items():
     else: nh=int(w/r); t=int((h-nh)*.4); c=im.crop((0,t,w,t+nh))
     c.resize((1200,630),Image.LANCZOS).save(f'{OUT}/og/{OGN.get(k,k)}.jpg',quality=85)
     red=x['src'][0].split(' en ')
-    x.update(f=k+'.html',img=k,year='2026',cred=x.get('cred') or ('Imagen del video publicado por ' if x['vid'] else 'Foto: ')+red[0]+(', en ' if x['vid'] else ', publicación en ')+red[-1])
+    x.update(f=k+'.html',img=k,cred=x.get('cred') or ('Imagen del video publicado por ' if x['vid'] else 'Foto: ')+red[0]+(', en ' if x['vid'] else ', publicación en ')+red[-1])
 EVENTOS=['antamina','inchcape','paccierre','backus','ibkawards','hoc','design','pdk','lealtad','hocferia','kfc','influencer','starbucks']
-PORTADA=['inchcape','antamina','backus','paccierre','pdk','hoc','kfc','influencer']
 for k in EVENTOS: I[k]['sec']='Eventos'
 for k in ['pacaniquem','pacsur','rimacverano','ibknavidad']: I[k]['sec']='Campañas'
 I['hangcha']['sec']='Premios'
-PREM=[I[k] for k in ['ranking','rescate','summa']]
-RET=[I[k] for k in ['metro','wong','tambo','miniso']]
-SOC=[I['bcd']]
-AGB=[I[k] for k in ['ccl','expoisp','expoprov','fit']]
 M={x['img']:x for x in N}
 for x in N:
     x['marca']={'loreal':"L'Oréal",'havaianas':'Havaianas','siderperu':'SIDERPERU','bbva':'BBVA'}[x['img']]
     x['fecha']=''; x['sec']='Premios' if x['sec']=='Premios' else 'Campañas'; x['vid']=False
-CAMP=[M['loreal'],I['pacaniquem'],I['pacsur'],I['rimacverano'],I['ibknavidad'],M['havaianas'],M['bbva']]
-PREMIOS=[I['hangcha'],M['siderperu']]
-def meta(x): return e(x['marca'])+(f' · {x["fecha"]}'+('' if x.get('sinano') else ' 2026') if x['fecha'] else '')
+# ---- fechas, orden y archivo por mes ----
+MESES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+ABR='ene feb mar abr may jun jul ago sep oct nov dic'.split()
+AF=ROOT+'/webgen/altas.json'; ALTAS=json.load(open(AF))  # fecha en que cada nota salió en la web
+SIN_ANO=set(ALTAS)  # notas de 2026 escritas sin año
+AGF={'ccl':('2027-01-28','2027-01-28'),'expoisp':('2027-02-18','2027-02-19'),'expoprov':('2027-03-11','2027-03-13'),'fit':('2027-04-12','2027-04-14')}
+for k,x in I.items():
+    if x['sec']=='Agenda': x['iso'],x['fin']=AGF[k]; x['year']=x['iso'][:4]; continue
+    m=re.fullmatch(r'(\d+) (\w{3})\.(?: (20\d\d))?',x['fecha']); y=m[3] or ('2026' if x['f'] in SIN_ANO else None)
+    assert y, f'Falta el año en la fecha de {k}'
+    x['fecha']=f'{m[1]} {m[2]}.'; x['year']=y; x['iso']=f'{y}-{ABR.index(m[2])+1:02d}-{int(m[1]):02d}'
+for k,d in {'loreal':'2026-12-01','havaianas':'2026-12-01','bbva':'2026-12-23','siderperu':'2026-11-18'}.items(): M[k]['iso']=d; M[k]['year']=d[:4]
+ALL=list(I.values())+N
+for x in ALL: ALTAS.setdefault(x['f'],TODAY)
+json.dump(ALTAS,open(AF,'w'),indent=1,sort_keys=True)
+def de(*secs): return sorted([x for x in ALL if x['sec'] in secs],key=lambda x:x['iso'],reverse=True)
+def variado(xs,n):
+    out,ya=[],set()
+    for x in xs:
+        b=x['marca'].split(' ·')[0]
+        if b not in ya: out.append(x); ya.add(b)
+    return out[:n]
+MAX=12
+EVT=de('Eventos'); CAMP=de('Campañas'); PRM=de('Premios'); RET=de('Retail'); SOC=de('Sociales')
+PORTADA=variado(EVT,8)
+PROX=sorted([x for x in de('Agenda') if x['fin']>=TODAY],key=lambda x:x['iso']); PASADOS=[x for x in de('Agenda') if x['fin']<TODAY]
+def anteriores(slug,nombre,sec,xs):
+    meses={}
+    for x in xs: meses.setdefault(x['iso'][:7],[]).append(x)
+    if not meses: return ''
+    anos={}
+    for ym in sorted(meses):
+        f=f'{slug}-{ym}.html'; mes=MESES[int(ym[5:])-1]
+        page(f,f'{nombre}: {mes} {ym[:4]}',f'{nombre} de {mes} de {ym[:4]} en Trendtanks.',head(f'{nombre}: {mes} {ym[:4]}',f'<a href="{slug}.html" style="text-decoration:underline">Volver a lo más reciente</a>')+grid([card(x) for x in meses[ym]]),sec)
+        anos.setdefault(ym[:4],[]).append(f'<a href="{f}" style="display:inline-block;padding:10px 16px;border:1px solid {K};margin:0 8px 8px 0;font-weight:600">{mes.capitalize()}</a>')
+    out='<h2>Anteriores</h2>'
+    for i,a in enumerate(sorted(anos,reverse=True)):
+        fila=''.join(anos[a])
+        out+=f'<h3>{a}</h3><div>{fila}</div>' if i<2 else f'<details><summary style="cursor:pointer;font-size:21px;font-weight:600;padding:8px 0">{a}</summary>{fila}</details>'
+    return out
+
+def meta(x): return e(x['marca'])+(f' · {x["fecha"]}'+('' if x.get('sinano') else ' '+x['year']) if x['fecha'] else '')
 def card(x): return f'<article class="c"><a href="{x["f"]}">{img(x["img"],x["t"],"card")}<div class="meta">{meta(x)}</div><h3>{e(x["t"])}</h3></a><p class="p">{e(x["d"])}</p><a class="more" href="{x["f"]}">Ver más</a></article>'
 def mini(x): return f'<article class="mini"><a href="{x["f"]}">{img(x["img"],x["t"],"th")}</a><div><div class="meta">{meta(x)}</div><h3><a href="{x["f"]}">{e(x["t"])}</a></h3></div></article>'
 def lead(x): return f'<article class="c"><a href="{x["f"]}">{img(x["img"],x["t"],"hero",True)}<div class="meta">{meta(x)}</div><h3 class="big">{e(x["t"])}</h3></a><p class="p">{e(x["d"])}</p><a class="more" href="{x["f"]}">Ver más</a></article>'
@@ -217,10 +268,9 @@ def grid(x): return '<div class="grid">'+''.join(x)+'</div>'
 def block(xs,extra=''): return f'<div class="row"><div class="main">{lead(xs[0])}</div><div class="side">{"".join(mini(x) for x in xs[1:4])}{extra}</div></div>'+(f'<div style="height:34px"></div>{grid([card(x) for x in xs[4:]])}' if xs[4:] else '')
 def head(h1,dek): return f'<div style="padding:26px 0 8px"><h1>{h1}</h1><p class="dek">{dek}</p></div>'
 
-ALL=list(I.values())+N
 for x in ALL:
     para=''.join(f'<p>{e(p)}</p>' for p in x['body'])
-    more=[y for y in ALL if y is not x and y['sec']==x['sec']][:3]
+    more=[y for y in de(x['sec']) if y is not x][:3]
     if x['img'] in I:
         w,h=DIM[x['img']]
         pic=img(x['img'],x['t'],'art' if h<=w else 'art tall',True)
@@ -229,19 +279,19 @@ for x in ALL:
     else:
         pic=img(x['img'],x['t'],'hero',True); origen=f'<div class="meta">Fuente: <a href="{x["src"][1]}">{x["src"][0]}</a></div>'; cred=x['cred']
     body=f'<div style="padding:26px 0 20px"><div class="sec">{meta(x)}</div><h1>{e(x["t"])}</h1><p class="dek">{e(x["d"])}</p></div><div class="row"><article class="main">{pic}<div class="meta">{e(cred)}</div><div class="body">{"".join(f"<p>{e(p)}</p>" for p in (x["body"][1:] if x["img"] in I else x["body"]))}</div>{origen}'+(f'<h2>Videos</h2>{vids(x["vids"])}' if x.get('vids') else '')+f'</article>{side()}</div>'+(f'<h2>Más de {x["sec"].lower()}</h2>{grid([card(y) for y in more])}' if more else '')
-    page(x['f'],x['t'],x['d'],body,x['sec'],OGN.get(x['img'],x['img']),[{"@type":"NewsArticle","headline":x['t'],"description":x['d'],"image":[f"{SITE}/og/{OGN.get(x['img'],x['img'])}.jpg"],"datePublished":TODAY+"T12:00:00-05:00","dateModified":TODAY+"T12:00:00-05:00","author":{"@id":SITE+"/#org"},"publisher":{"@id":SITE+"/#org"},"mainEntityOfPage":url(x['f']),"articleSection":x['sec'],"inLanguage":"es-PE","isBasedOn":x['src'][1]}],'article')
+    page(x['f'],x['t'],x['d'],body,x['sec'],OGN.get(x['img'],x['img']),[{"@type":"NewsArticle","headline":x['t'],"description":x['d'],"image":[f"{SITE}/og/{OGN.get(x['img'],x['img'])}.jpg"],"datePublished":ALTAS[x['f']]+"T12:00:00-05:00","dateModified":ALTAS[x['f']]+"T12:00:00-05:00","author":{"@id":SITE+"/#org"},"publisher":{"@id":SITE+"/#org"},"mainEntityOfPage":url(x['f']),"articleSection":x['sec'],"inLanguage":"es-PE","isBasedOn":x['src'][1]}],'article')
 
-home='<h2 style="margin-top:28px">Eventos</h2>'+block([I[k] for k in PORTADA])+'<p><a class="cta" href="eventos.html">Ver todos los eventos</a></p>'
-home+='<h2>Campañas y marketing</h2>'+block(CAMP,side().replace('<aside class="side">','').replace('</aside>',''))
-home+='<h2>Premios y reconocimientos</h2>'+grid([card(x) for x in PREMIOS])+f'<div style="height:28px"></div>{grid([card(x) for x in PREM])}<h2>Agenda</h2>{grid([card(x) for x in AGB])}{BAND}'
+home='<h2 style="margin-top:28px">Eventos</h2>'+block(PORTADA)+'<p><a class="cta" href="eventos.html">Ver todos los eventos</a></p>'
+home+='<h2>Campañas y marketing</h2>'+block(variado(CAMP,7),side().replace('<aside class="side">','').replace('</aside>',''))
+home+='<h2>Premios y reconocimientos</h2>'+grid([card(x) for x in variado(PRM,8)])+(f'<h2>Agenda</h2>{grid([card(x) for x in PROX[:4]])}' if PROX else '')+BAND
 page('index.html','Trendtanks: eventos, campañas y marketing de empresas en Perú','Eventos, campañas de marketing, activaciones, lanzamientos y premios de las empresas en Perú y la región.',home,'Inicio','default')
-page('eventos.html','Eventos y activaciones de empresas en Perú','Eventos empresariales y activaciones de marca en Lima y el Perú.',head('Eventos','Encuentros, celebraciones y ceremonias, de lo más nuevo a lo más antiguo.')+grid([card(I[k]) for k in EVENTOS])+f'<h2>Sociales</h2>{grid([card(x) for x in SOC])}{BAND}','Eventos','default')
-page('campanas.html','Campañas de marketing y de verano 2027 en Perú','Campañas de marketing, activaciones de verano 2027 y lanzamientos de marcas en el Perú.',head('Campañas y marketing','Campañas, activaciones y lanzamientos de las marcas en el Perú.')+grid([card(x) for x in CAMP])+f'<h2>Videos</h2>{vids(["tk1","tk2","tk3"])}'+BAND,'Campañas','havaianas')
-page('premios.html','Premios y reconocimientos a empresas en Perú','Premios, rankings y certificaciones de empresas peruanas.',head('Premios y reconocimientos','Las empresas que fueron distinguidas.')+grid([card(x) for x in PREMIOS])+'<h2>Más reconocimientos</h2>'+grid([card(x) for x in PREM])+BAND,'Premios','siderperu')
-page('retail.html','Aperturas y noticias de retail en Perú','Nuevas tiendas y aperturas de supermercados y cadenas en el Perú.',head('Retail y aperturas','Tiendas que abren y cadenas que crecen.')+grid([card(x) for x in RET])+BAND,'Retail')
+page('eventos.html','Eventos y activaciones de empresas en Perú','Eventos empresariales y activaciones de marca en Lima y el Perú.',head('Eventos','Encuentros, celebraciones y ceremonias, de lo más nuevo a lo más antiguo.')+grid([card(x) for x in EVT[:MAX]])+f'<h2>Sociales</h2>{grid([card(x) for x in SOC[:MAX]])}'+anteriores('eventos','Eventos','Eventos',de('Eventos','Sociales'))+BAND,'Eventos','default')
+page('campanas.html','Campañas de marketing y de verano 2027 en Perú','Campañas de marketing, activaciones de verano 2027 y lanzamientos de marcas en el Perú.',head('Campañas y marketing','Campañas, activaciones y lanzamientos de las marcas en el Perú.')+grid([card(x) for x in CAMP[:MAX]])+anteriores('campanas','Campañas','Campañas',CAMP)+f'<h2>Videos</h2>{vids(["tk1","tk2","tk3"])}'+BAND,'Campañas','havaianas')
+page('premios.html','Premios y reconocimientos a empresas en Perú','Premios, rankings y certificaciones de empresas peruanas.',head('Premios y reconocimientos','Las empresas que fueron distinguidas.')+grid([card(x) for x in PRM[:MAX]])+anteriores('premios','Premios','Premios',PRM)+BAND,'Premios','siderperu')
+page('retail.html','Aperturas y noticias de retail en Perú','Nuevas tiendas y aperturas de supermercados y cadenas en el Perú.',head('Retail y aperturas','Tiendas que abren y cadenas que crecen.')+grid([card(x) for x in RET[:MAX]])+anteriores('retail','Retail','Retail',RET)+BAND,'Retail')
 evs=[("2027-01-28",None,AG[0][1],"Av. Giuseppe Garibaldi 396, Jesús María"),("2027-02-18","2027-02-19","Expo ISP Perú","Centro de Convenciones ESAN"),("2027-03-11","2027-03-13","Expo Proveedores","Centro de Exposiciones Jockey"),("2027-04-12","2027-04-14","FIT Perú y el Mundo","Miraflores")]
-ld=[dict({"@type":"Event","name":n,"startDate":s,"location":{"@type":"Place","name":p,"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"}}},**({"endDate":f_} if f_ else {})) for s,f_,n,p in evs if p]
-page('agenda.html','Agenda de eventos empresariales en Lima 2027','Conferencias, ferias y exposiciones de negocios en Lima, con fecha, lugar y fuente.',head('Agenda de eventos empresariales en Lima 2027','Conferencias y ferias de negocios. Confirma fechas con el organizador antes de ir.')+grid([card(x) for x in AGB])+BAND,'Agenda','default',ld)
+ld=[dict({"@type":"Event","name":n,"startDate":s,"location":{"@type":"Place","name":p,"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"}}},**({"endDate":f_} if f_ else {})) for s,f_,n,p in evs if p and (f_ or s)>=TODAY]
+page('agenda.html','Agenda de eventos empresariales en Lima 2027','Conferencias, ferias y exposiciones de negocios en Lima, con fecha, lugar y fuente.',head('Agenda de eventos empresariales en Lima 2027','Conferencias y ferias de negocios. Confirma fechas con el organizador antes de ir.')+grid([card(x) for x in PROX])+anteriores('agenda','Agenda','Agenda',PASADOS)+BAND,'Agenda','default',ld)
 serv=[('Nota de tu evento o campaña','Envíanos la nota de prensa, fotos y video. La publicamos en la web y en LinkedIn.'),('Artículo y entrevista','Un artículo completo con las voces de tu empresa.'),('Cobertura en el evento','Fotos, video resumen y declaraciones desde el lugar.'),('Espacios publicitarios','Franjas, avisos laterales y auspicio de secciones.')]
 page('cobertura.html','Cobertura de eventos y publicidad para empresas y agencias','Cobertura de eventos, notas, entrevistas y publicidad para empresas y agencias en Lima.',head('Tu evento merece ser visto','Cobertura y publicidad para empresas y agencias. El contenido pagado se marca como patrocinado.')+grid([f'<article class="brief"><h3>{t}</h3><p class="p">{d}</p></article>' for t,d in serv])+f'<p style="margin-top:30px"><a class="cta o" href="{WA}">Cotizar por WhatsApp</a></p>','Cobertura y publicidad')
 page('404.html','Página no encontrada','Esta página no existe.',head('Esta página no existe','<a href="index.html" style="text-decoration:underline">Volver a la portada</a>'))
@@ -255,6 +305,6 @@ document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();
 </script>""" % ','.join("['%s','%s']"%(i,l.split(' (')[0]) for i,l,t,r in F)
 page('envia-tu-evento.html','Publica tu evento en Trendtanks','Envía la nota de prensa, fotos y videos de tu evento o campaña a Trendtanks.',head('¿Quieres que tu evento aparezca aquí?','Completa los datos y se abrirá WhatsApp con todo listo para enviar.')+'<ol class="dek" style="padding-left:22px"><li>Envías la información.</li><li>Confirmamos los datos con la persona responsable.</li><li>Te mostramos una vista previa.</li><li>Publicamos solo cuando la apruebes.</li></ol>'+f'<form id="f" style="max-width:720px">{inputs}<label style="display:flex;gap:10px;align-items:flex-start;margin-top:20px"><input type="checkbox" id="ok" required style="margin-top:5px"><span>Soy la persona responsable de este envío, confirmo que la información es correcta, que tengo derecho a compartir este material y acepto que me contacten para verificarlo.</span></label><p class="p">Para las fotos, comparte un enlace o adjúntalas en el mismo chat de WhatsApp. Envía solo material que tengas derecho a compartir.</p><button class="cta o" style="border:0;cursor:pointer;font-family:inherit">Enviar por WhatsApp</button></form>'+js,'Envía tu evento')
 pub=[p for p in PAGES if p!='404.html']
-open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url(p)}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in pub)+'</urlset>\n')
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url(p)}</loc><lastmod>{ALTAS.get(p,TODAY)}</lastmod></url>\n' for p in pub)+'</urlset>\n')
 open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-open(OUT+'/feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Trendtanks</title><link>'+SITE+'/</link><description>Eventos, campañas y marketing de empresas en Perú</description><language>es-PE</language>'+''.join(f'<item><title>{e(x["t"])}</title><link>{url(x["f"])}</link><guid>{url(x["f"])}</guid><description>{e(x["d"])}</description><pubDate>Thu, 31 Dec 2026 12:00:00 -0500</pubDate></item>' for x in ALL)+'</channel></rss>\n')
+open(OUT+'/feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Trendtanks</title><link>'+SITE+'/</link><description>Eventos, campañas y marketing de empresas en Perú</description><language>es-PE</language>'+''.join(f'<item><title>{e(x["t"])}</title><link>{url(x["f"])}</link><guid>{url(x["f"])}</guid><description>{e(x["d"])}</description><pubDate>{__import__("email.utils").utils.format_datetime(__import__("datetime").datetime.fromisoformat(ALTAS[x["f"]]+"T12:00:00-05:00"))}</pubDate></item>' for x in ALL)+'</channel></rss>\n')

@@ -24,5 +24,20 @@
 <main class="w"><div style="padding:26px 0 8px"><h1>Esta página no existe</h1><p class="dek"><a href="index.html" style="text-decoration:underline">Volver a la portada</a></p></div></main>
 <footer><div class="w"><a href="index.html" style="width:240px"><img src="logo-blanco.svg" alt="Trendtanks"></a><div style="display:flex;flex-wrap:wrap;gap:12px 28px"><a href="https://wa.me/51959261300?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20cobertura%20en%20Trendtanks.">WhatsApp +51 959 261 300</a><a href="https://www.linkedin.com/company/93654765/">LinkedIn</a><a href="cobertura.html" style="color:#ff4b24">Publicita con nosotros</a></div></div></footer>
 <a class="wa" href="https://wa.me/51959261300?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20cobertura%20en%20Trendtanks." aria-label="Escríbenos por WhatsApp">WhatsApp</a>
+<div id="aviso" hidden style="position:fixed;left:12px;bottom:84px;z-index:9;max-width:330px;background:#171717;color:#fff;padding:16px;font-size:15px;line-height:1.4">Usamos cookies de Google Analytics para contar las visitas.<div style="display:flex;gap:10px;margin-top:10px"><button id="av-ok" style="font:inherit;font-weight:600;border:0;background:#ff4b24;color:#fff;padding:8px 14px;cursor:pointer">Entendido</button><button id="av-no" style="font:inherit;border:1px solid #fff;background:none;color:#fff;padding:8px 14px;cursor:pointer">No medirme</button></div></div>
+<script>
+(function(){
+var ID='G-WTQS2QXP4V',K='tt-medicion',v=null;try{v=localStorage.getItem(K)}catch(e){}
+var a=document.getElementById('aviso');if(!v)a.hidden=false;
+function guardar(x){try{localStorage.setItem(K,x)}catch(e){}a.hidden=true;window['ga-disable-'+ID]=(x==='no')}
+document.getElementById('av-ok').onclick=function(){guardar('si')};document.getElementById('av-no').onclick=function(){guardar('no')};
+if(v==='no'||!/(^|\.)trendtanks\.com$/.test(location.hostname))return;
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID);
+document.addEventListener('click',function(ev){var l=ev.target.closest('a');if(!l)return;
+var n=l.classList.contains('ad')?'clic_publicidad':(l.href.indexOf('wa.me')>-1?'clic_whatsapp':null);
+if(n)gtag('event',n,{pagina:location.pathname})});
+})();
+</script>
 </body>
 </html>
