@@ -13,6 +13,7 @@ def logo(fg,mark):
 open(OUT+'/logo.svg','w').write(logo(K,O)); open(OUT+'/logo-blanco.svg','w').write(logo('#ffffff',O))
 ICON=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="{O}"/><text x="32" y="44" font-family="Arial Narrow,Arial" font-weight="700" font-size="32" text-anchor="middle" fill="#fff">TT</text></svg>'
 open(OUT+'/favicon.svg','w').write(ICON)
+for n in ('icono-whatsapp.png','icono-linkedin.png'): shutil.copy(f'{ROOT}/img/{n}',f'{OUT}/{n}')
 REAL=['loreal','havaianas','siderperu','bbva','kfc','starbucks','spm','utec','gaming','tk1','tk2','tk3']
 DIM={}
 for n in REAL:
@@ -43,7 +44,7 @@ h3{{margin:6px 0;font-size:21px;line-height:1.28;font-weight:600}}
 .box{{background:#f4f4f5;padding:24px}}.ad{{background:{K};color:#fff;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}}
 .band{{margin-top:44px;background:{O};color:#fff;padding:26px 30px;display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;font-size:28px;font-weight:600}}
 footer{{background:{K};color:#fff;margin-top:48px}}footer .w{{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center;padding-top:36px;padding-bottom:36px}}
-.wa{{position:fixed;right:18px;bottom:18px;background:#25d366;color:#08311a;padding:13px 18px;border-radius:40px;font-weight:600;font-size:14px}}
+.wa{{position:fixed;right:18px;bottom:18px;background:#25d366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}}
 @media(max-width:640px){{.hero{{height:250px}}.dek{{font-size:18px}}}}'''
 open(OUT+'/estilo.css','w').write(CSS)
 NAV=[('Inicio','index.html'),('Eventos','eventos.html'),('Campañas','campanas.html'),('Premios','premios.html'),('Retail','retail.html'),('Agenda','agenda.html'),('Envía tu evento','envia-tu-evento.html'),('Cobertura y publicidad','cobertura.html')]
@@ -97,8 +98,8 @@ def page(f,title,desc,body,on=None,og='default',ld=(),typ='website'):
 <header class="w top" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap"><a class="logo" href="index.html" style="min-width:0;flex:0 1 auto"><img src="logo.svg" alt="Trendtanks, las marcas en movimiento"></a><div style="display:flex;gap:6px;align-items:center"><a href="buscar.html" aria-label="Buscar" title="Buscar" style="display:inline-flex;padding:10px;color:inherit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a></div></header>
 <nav aria-label="Secciones"><div class="w">{nav}</div></nav>
 <main class="w">{body}</main>
-<footer><div class="w"><a href="index.html" style="width:240px"><img src="logo-blanco.svg" alt="Trendtanks"></a><div style="display:flex;flex-wrap:wrap;gap:12px 28px"><a href="{WA}">WhatsApp +51 959 261 300</a><a href="{LI}">LinkedIn</a><a href="cobertura.html" style="color:{O}">Publicita con nosotros</a><a href="nosotros.html">Nosotros</a><a href="privacidad.html">Privacidad</a></div></div></footer>
-<a class="wa" href="{WA}" aria-label="Escríbenos por WhatsApp">WhatsApp</a>
+<footer style="padding-bottom:96px"><div class="w"><a href="index.html" style="width:240px"><img src="logo-blanco.svg" alt="Trendtanks"></a><div style="display:flex;flex-wrap:wrap;gap:12px 28px"><a href="{WA}" aria-label="WhatsApp +51 959 261 300" style="display:inline-flex;align-items:center;gap:8px"><span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#25d366"><img src="icono-whatsapp.png" alt="" width="19" height="19"></span>+51 959 261 300</a><a href="{LI}" aria-label="Trendtanks en LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center"><img src="icono-linkedin.png" alt="LinkedIn" width="28" height="26"></a><a href="cobertura.html" style="color:{O}">Publicita con nosotros</a><a href="nosotros.html">Nosotros</a><a href="privacidad.html">Privacidad</a></div></div></footer>
+<a class="wa" href="{WA}" aria-label="Escríbenos por WhatsApp"><img src="icono-whatsapp.png" alt="" width="36" height="36" style="display:block"></a>
 {GA}
 </body>
 </html>
